@@ -1,6 +1,6 @@
 [project]
 name = "XHS-Downloader"
-version = "2.8"
+version = "2.9"
 description = "小红书（XiaoHongShu、RedNote）链接提取/作品采集工具"
 authors = [
     { name = "JoeanAmier", email = "yonglelolu@foxmail.com" },
