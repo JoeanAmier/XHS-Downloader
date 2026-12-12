@@ -2,7 +2,7 @@
 // @name           XHS-Downloader
 // @namespace      xhs_downloader
 // @homepage       https://github.com/JoeanAmier/XHS-Downloader
-// @version        2.5.8
+// @version        2.5.9
 // @tag            小红书
 // @tag            RedNote
 // @tag            XiaoHongShu
@@ -915,10 +915,7 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
             try {
                 // 使用 fetch 获取文件数据
                 const response = await fetch(link, {
-                    "headers": {
-                        "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
-                        "accept-language": "zh-SG,zh;q=0.9",
-                    }, "method": "GET", "referrerPolicy": "no-referrer",
+                    "method": "GET", "referrerPolicy": "no-referrer",
                 });
 
                 // 检查响应状态码
