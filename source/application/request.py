@@ -32,6 +32,7 @@ class Html:
         content=True,
         cookie: str | None = None,
         proxy: str | None = None,
+        wait: bool = True,
         **kwargs,
     ) -> str:
         if not url.startswith("http"):
@@ -53,7 +54,8 @@ class Html:
                     proxy=proxy,
                     **kwargs,
                 )
-            await sleep_time(self.manager.avg_delay)
+            if wait:
+                await sleep_time(self.manager.avg_delay)
             response.raise_for_status()
             return response.text if content else str(response.url)
         except RequestException as error:
