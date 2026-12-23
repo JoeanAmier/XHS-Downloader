@@ -7,6 +7,7 @@ from typing import Callable
 from click import (
     Choice,
     Context,
+    IntRange,
     command,
     echo,
     option,
@@ -123,7 +124,7 @@ class CLI:
         table.add_column("type", no_wrap=True, style="bold")
         table.add_column(
             "description",
-            no_wrap=True,
+            overflow="fold",
         )
 
         options = (
@@ -167,6 +168,14 @@ class CLI:
                 "-if",
                 "choice",
                 _("图文作品文件下载格式，支持：PNG、WEBP、JPEG、HEIC、AUTO"),
+            ),
+            (
+                "--image_quality",
+                "-iq",
+                "int",
+                _(
+                    "0 表示服务器默认质量，1 ~ 100 的整数表示自定义质量等级（1 最低，100 最高）。当“图片下载格式”设为 AUTO 或 PNG 时，此设置不生效。"
+                ),
             ),
             ("--live_download", "-ld", "bool", _("动态图片下载开关")),
             ("--cover_download", "-cd", "bool", _("作品封面下载开关")),
@@ -236,8 +245,8 @@ class CLI:
             ("--version", "-v", "flag", _("查看 XHS-Downloader 版本")),
         )
 
-        for option in options:
-            table.add_row(*option)
+        for row in options:
+            table.add_row(*row)
 
         print(
             Panel(
@@ -314,6 +323,11 @@ class CLI:
     type=Choice(
         ["png", "PNG", "webp", "WEBP", "jpeg", "JPEG", "heic", "HEIC", "auto", "AUTO"]
     ),
+)
+@option(
+    "--image_quality",
+    "-iq",
+    type=IntRange(0, 100),
 )
 @option(
     "--live_download",

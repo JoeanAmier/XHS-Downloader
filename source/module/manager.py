@@ -81,6 +81,7 @@ class Manager:
         cleaner: "Cleaner",
         print_object,
         album_download_mode: str = "images",
+        image_quality: int = 0,
     ):
         self.print = print_object
         self.root = root
@@ -97,6 +98,7 @@ class Manager:
         self.name_format = self.__check_name_format(name_format)
         self.record_data = self.check_bool(record_data, False)
         self.image_format = self.__check_image_format(image_format)
+        self.image_quality = self.check_image_quality(image_quality)
         self.folder_mode = self.check_bool(folder_mode, False)
         self.download_record = self.check_bool(download_record, True)
         self.timeout = self.__check_integer(timeout, 10, 1)
@@ -162,6 +164,12 @@ class Manager:
         }:
             return i
         return "jpeg"
+
+    @staticmethod
+    def check_image_quality(value: int) -> int:
+        if type(value) is int and 0 <= value <= 100:
+            return value
+        return 0
 
     @staticmethod
     def is_exists(path: Path) -> bool:

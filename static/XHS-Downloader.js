@@ -2,7 +2,7 @@
 // @name           XHS-Downloader
 // @namespace      xhs_downloader
 // @homepage       https://github.com/JoeanAmier/XHS-Downloader
-// @version        2.5.9
+// @version        2.5.10
 // @tag            小红书
 // @tag            RedNote
 // @tag            XiaoHongShu
@@ -125,6 +125,8 @@ KS-Downloader（快手、KuaiShou）：https://github.com/JoeanAmier/KS-Download
             scriptServerSwitchDesc: '启用后，可以把作品下载任务推送至服务器。如浏览器询问设备访问权限，请选择“允许”。',
             imageDownloadFormatLabel: '图片下载格式',
             imageDownloadFormatDesc: '图文作品文件下载格式',
+            imageDownloadQualityLabel: '图片下载质量',
+            imageDownloadQualityDesc: '0 表示服务器默认质量，1 ~ 100 的整数表示自定义质量等级（1 最低，100 最高）。当“图片下载格式”设为 PNG 时，此设置不生效。',
             videoPreferenceLabel: '视频下载偏好',
             videoPreferenceDesc: '视频作品文件下载策略',
             videoPreferenceOptions: {
@@ -291,6 +293,8 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
             scriptServerSwitchDesc: 'When enabled, download tasks can be pushed to the server. If the "Access other apps and services on this device" permission prompt appears, select "Allow".',
             imageDownloadFormatLabel: 'Image Download Format',
             imageDownloadFormatDesc: 'Preferred file format for downloading images',
+            imageDownloadQualityLabel: 'Image Download Quality',
+            imageDownloadQualityDesc: '0 means the server default. Integers from 1 (lowest) to 100 (highest) specify a custom quality level. This setting has no effect when “Image Download Format” is set to PNG.',
             videoPreferenceLabel: 'Video download preferences',
             videoPreferenceDesc: 'Video note file download strategy',
             videoPreferenceOptions: {
@@ -411,6 +415,10 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
     const normalizeVideoPreference = value => videoPreferenceValues.includes(value) ? value : "resolution";
     const albumDownloadModeValues = ["images", "video"];
     const normalizeAlbumDownloadMode = value => albumDownloadModeValues.includes(value) ? value : "images";
+    const normalizeImageDownloadQuality = value => {
+        const quality = Number(value);
+        return Number.isInteger(quality) && quality >= 0 && quality <= 100 ? quality : 0;
+    };
 
     // 解析文件名格式字段。
     const parseFileNameFormat = (value) => {
@@ -442,6 +450,7 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
         linkCheckboxSwitch: GM_getValue("linkCheckboxSwitch", true),
         imageCheckboxSwitch: GM_getValue("imageCheckboxSwitch", true),
         imageDownloadFormat: GM_getValue("imageDownloadFormat", "jpeg"),
+        imageDownloadQuality: GM_getValue("imageDownloadQuality", 0),
         videoPreference: GM_getValue("videoPreference", "resolution"),
         albumDownloadMode: GM_getValue("albumDownloadMode", "images"),
         scriptServerURL: GM_getValue("scriptServerURL", defaultsWebSocketURL),
@@ -581,6 +590,11 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
         GM_setValue("imageDownloadFormat", config.imageDownloadFormat);
     }
 
+    const updateImageDownloadQuality = (value) => {
+        config.imageDownloadQuality = normalizeImageDownloadQuality(value);
+        GM_setValue("imageDownloadQuality", config.imageDownloadQuality);
+    };
+
     const updateVideoPreference = (value) => {
         config.videoPreference = normalizeVideoPreference(value);
         GM_setValue("videoPreference", config.videoPreference);
@@ -714,13 +728,11 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
                 tokens = images.map(extract);
                 if (tokens.some(Boolean)) break;
             }
+            const format = GM_getValue("imageDownloadFormat", "jpeg");
+            const quality = GM_getValue("imageDownloadQuality", 0);
             tokens.forEach(token => {
                 if (token) {
-                    urls.push(
-                        `https://ci.xiaohongshu.com/${token}?imageView2/format/${GM_getValue(
-                            "imageDownloadFormat",
-                            "jpeg"
-                        )}`);
+                    urls.push(`https://ci.xiaohongshu.com/${token}?imageView2/format/${format}/q/${quality}`);
                 }
             });
             return urls
@@ -2012,12 +2024,17 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
         return item;
     };
 
-    // 创建文本输入项
-    const createTextInput = ({
+    // 创建输入项
+    const createInputItem = ({
                                  label,
                                  description,
                                  placeholder,
                                  value,
+                                 type = 'text',
+                                 min,
+                                 max,
+                                 step,
+                                 ariaLabel,
                                  disabled = false,
                                  multiline = false,
                              }) => {
@@ -2037,7 +2054,11 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
 
         const input = document.createElement(multiline ? 'textarea' : 'input');
         if (!multiline) {
-            input.type = 'text';
+            input.type = type;
+            if (min !== undefined) input.min = min;
+            if (max !== undefined) input.max = max;
+            if (step !== undefined) input.step = step;
+            if (ariaLabel) input.setAttribute('aria-label', ariaLabel);
         } else {
             input.rows = 3;
             input.wrap = 'soft';
@@ -2346,7 +2367,7 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
                                                      checked: GM_getValue("keepMenuVisible", false),
                                                  });
 
-        const scriptServerURL = createTextInput({
+        const scriptServerURL = createInputItem({
                                                     label: t.scriptServerURLLabel,
                                                     description: t.scriptServerURLDesc,
                                                     placeholder: defaultsWebSocketURL,
@@ -2360,7 +2381,7 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
                                                         checked: GM_getValue("scriptServerSwitch", false),
                                                     });
 
-        const scriptAuthToken = createTextInput({
+        const scriptAuthToken = createInputItem({
                                                     label: t.scriptAuthTokenLabel,
                                                     description: t.scriptAuthTokenDesc,
                                                     placeholder: t.scriptAuthTokenLabel,
@@ -2375,6 +2396,19 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
                                                          value: GM_getValue("imageDownloadFormat", "jpeg")
                                                              .toUpperCase(),
                                                      });
+
+        const imageDownloadQuality = createInputItem({
+                                                         label: t.imageDownloadQualityLabel,
+                                                         description: t.imageDownloadQualityDesc,
+                                                         placeholder: "0",
+                                                         value: GM_getValue("imageDownloadQuality", 0),
+                                                         type: "number",
+                                                         min: 0,
+                                                         max: 100,
+                                                         step: 1,
+                                                         ariaLabel: t.imageDownloadQualityLabel,
+                                                     });
+        const qualityInput = imageDownloadQuality.querySelector('input');
 
         const videoPreference = createSelectItem({
                                                      label: t.videoPreferenceLabel,
@@ -2414,7 +2448,10 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
         // 组合内容
         const downloadSettings = createSettingsGroup(
             t.downloadSettingsGroup,
-            [filePack, imageCheckboxSwitch, albumDownloadMode, imageDownloadFormat, videoPreference, nameFormat],
+            [
+                filePack, imageCheckboxSwitch, albumDownloadMode, imageDownloadFormat,
+                videoPreference, imageDownloadQuality, nameFormat,
+            ],
             true
         );
         const extractSettings = createSettingsGroup(
@@ -2465,6 +2502,7 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
 
         // 保存事件
         saveBtn.addEventListener('click', () => {
+            if (!qualityInput.reportValidity()) return;
             updatePackageDownloadFiles(filePack.querySelector('input').checked);
             updateKeepMenuVisible(keepMenuVisible.querySelector('input').checked);
             updateLinkCheckboxSwitch(linkCheckboxSwitch.querySelector('input').checked);
@@ -2475,6 +2513,7 @@ Discord Community: https://discord.com/invite/ZYtmgKud9Y
             );
             updateScriptServerSwitch(scriptServerSwitch.querySelector('input').checked);
             updateImageDownloadFormat(imageDownloadFormat.querySelector('select').value.trim() || "jpeg");
+            updateImageDownloadQuality(qualityInput.value);
             updateVideoPreference(videoPreference.querySelector('select').value);
             updateAlbumDownloadMode(albumDownloadMode.getValue());
             updateFileNameFormat(nameFormat.getFileNameFormatKeys());

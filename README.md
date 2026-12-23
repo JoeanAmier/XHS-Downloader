@@ -350,6 +350,7 @@ async def example():
     avg_delay = 6.0  # 请求数据的间隔时间均值，单位：秒
     record_data = False  # 是否保存作品数据至文件
     image_format = "WEBP"  # 图文作品文件下载格式，支持：AUTO、PNG、WEBP、JPEG、HEIC
+    image_quality = 0  # 0 表示服务器默认质量，1 ~ 100 表示自定义质量等级。image_format 为 AUTO 或 PNG 时不生效
     folder_mode = False  # 是否将每个作品的文件储存至单独的文件夹
     image_download = True  # 图文、图集作品文件下载开关
     video_download = True  # 视频作品文件下载开关
@@ -378,6 +379,7 @@ async def example():
         avg_delay=avg_delay,
         record_data=record_data,
         image_format=image_format,
+        image_quality=image_quality,
         folder_mode=folder_mode,
         image_download=image_download,
         video_download=video_download,
@@ -514,6 +516,12 @@ async def example():
 <td align="center">str</td>
 <td align="center">图文作品文件下载格式，支持：<code>AUTO</code>、<code>PNG</code>、<code>WEBP</code>、<code>JPEG</code>、<code>HEIC</code><br><strong>部分作品没有 <code>HEIC</code> 格式的文件，此时下载的文件可能为 <code>WEBP</code> 格式！</strong><br><strong>设置为 <code>AUTO</code> 时表示动态格式，实际格式取决于服务器响应数据！</strong></td>
 <td align="center">JPEG</td>
+</tr>
+<tr>
+<td align="center">image_quality</td>
+<td align="center">int</td>
+<td align="center">图片下载质量，适用于图文、图集中的图片以及视频和图集的封面。<code>0</code> 表示服务器默认质量，<code>1</code> ~ <code>100</code> 的整数表示自定义质量等级（<code>1</code> 最低，<code>100</code> 最高）。<br><strong>当 <code>image_format</code> 设为 <code>AUTO</code> 或 <code>PNG</code> 时，<code>image_quality</code> 不生效。</strong></td>
+<td align="center">0</td>
 </tr>
 <tr>
 <td align="center">image_download</td>

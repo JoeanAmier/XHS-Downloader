@@ -659,6 +659,7 @@ class GuiBackend:
                     "max_retry": manager.retry,
                     "avg_delay": manager.avg_delay,
                     "image_format": manager.image_format,
+                    "image_quality": manager.image_quality,
                     "video_preference": manager.video_preference,
                     "proxy": manager.proxy,
                     "proxy_download": manager.proxy_download,

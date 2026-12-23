@@ -353,6 +353,7 @@ async def example():
     avg_delay = 6.0  # Average delay between data requests, unit: seconds
     record_data = False  # Whether to save note data to file
     image_format = "WEBP"  # Image note download format, supports: AUTO, PNG, WEBP, JPEG, HEIC
+    image_quality = 0  # 0 uses the server default. 1–100 sets the quality level. Ignored when image_format is AUTO or PNG.
     folder_mode = False  # Whether to store each note's files in a separate folder
     image_download = True  # Image/album note download switch
     video_download = True  # Video note download switch
@@ -381,6 +382,7 @@ async def example():
         avg_delay=avg_delay,
         record_data=record_data,
         image_format=image_format,
+        image_quality=image_quality,
         folder_mode=folder_mode,
         image_download=image_download,
         video_download=video_download,
@@ -517,6 +519,12 @@ async def example():
 <td align="center">str</td>
 <td align="center">Download format for image notes files, supported: <code>AUTO</code>、<code>PNG</code>、<code>WEBP</code>、<code>JPEG</code>、<code>HEIC</code><br><strong>Some notes do not have files in HEIC format, and the downloaded files may be in WEBP format</strong><br><strong>When set to<code>AUTO</code>, it represents dynamic format, and the actual format depends on the server's response data</strong></td>
 <td align="center">JPEG</td>
+</tr>
+<tr>
+<td align="center">image_quality</td>
+<td align="center">int</td>
+<td align="center">Download quality for images in notes and albums, including video and album covers. <code>0</code> means the server default. Integers from <code>1</code> (lowest) to <code>100</code> (highest) specify a custom quality level.<br><strong>When <code>image_format</code> is set to <code>AUTO</code> or <code>PNG</code>, <code>image_quality</code> has no effect.</strong></td>
+<td align="center">0</td>
 </tr>
 <tr>
 <td align="center">image_download</td>

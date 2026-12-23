@@ -165,6 +165,7 @@ class XHS:
         script_host="0.0.0.0",
         script_port=5558,
         album_download_mode="images",
+        image_quality: int = 0,
         **kwargs,
     ):
         switch_language(language)
@@ -199,6 +200,7 @@ class XHS:
             self.CLEANER,
             self.print,
             album_download_mode=album_download_mode,
+            image_quality=image_quality,
         )
         self.mapping_data = mapping_data or {}
         self.map_recorder = MapRecorder(
@@ -225,7 +227,9 @@ class XHS:
         )
 
     def __extract_image(self, container: dict, data: Namespace):
-        links, lives = self.image.get_image_link(data, self.manager.image_format)
+        links, lives = self.image.get_image_link(
+            data, self.manager.image_format, self.manager.image_quality
+        )
         if container["作品类型"] == _("图集"):
             container["封面地址"] = links[0] if links else None
             links, lives = links[1:], lives[1:]
@@ -245,7 +249,9 @@ class XHS:
         container["动图地址"] = [
             None,
         ]
-        link, _ = self.image.get_image_link(data, self.manager.image_format)
+        link, _ = self.image.get_image_link(
+            data, self.manager.image_format, self.manager.image_quality
+        )
         container["封面地址"] = link[0] if link else None
 
     async def __download_files(

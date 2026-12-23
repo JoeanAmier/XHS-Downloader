@@ -7,7 +7,9 @@ __all__ = ["Image"]
 
 class Image:
     @classmethod
-    def get_image_link(cls, data: Namespace, format_: str) -> tuple[list, list]:
+    def get_image_link(
+        cls, data: Namespace, format_: str, quality: int = 0
+    ) -> tuple[list, list]:
         images = data.safe_extract("imageList", [])
         live_link = cls._get_live_link(images)
         for extractor in (
@@ -29,6 +31,7 @@ class Image:
                         cls._generate_fixed_link(
                             i,
                             format_,
+                            quality,
                         )
                     )
                     for i in token_list
@@ -48,8 +51,9 @@ class Image:
     def _generate_fixed_link(
         token: str,
         format_: str,
+        quality: int = 0,
     ) -> str:
-        return f"https://ci.xiaohongshu.com/{token}?imageView2/format/{format_}"
+        return f"https://ci.xiaohongshu.com/{token}?imageView2/format/{format_}/q/{quality}"
 
     @staticmethod
     def _extract_image_token(url: str) -> str:

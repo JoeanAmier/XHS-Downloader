@@ -25,6 +25,7 @@ class Settings:
         "max_retry": 5,  # 最大重试次数
         "record_data": False,  # 是否记录作品数据
         "image_format": "JPEG",  # 图文作品格式
+        "image_quality": 0,  # 图片下载质量，0 表示使用服务器默认质量
         "image_download": True,  # 是否下载图文
         "video_download": True,  # 是否下载视频
         "album_download_mode": "images",  # 图集作品下载形式

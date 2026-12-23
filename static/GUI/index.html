@@ -489,7 +489,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="field-grid select-grid">
+                            <div class="field-grid">
                                 <label class="field"><span data-i18n="settings.image_format"></span><select
                                         id="settingsImageFormat">
                                     <option value="auto">AUTO</option>
@@ -498,6 +498,12 @@
                                     <option value="jpeg">JPEG</option>
                                     <option value="heic">HEIC</option>
                                 </select></label>
+                                <label class="field"><span data-i18n="settings.image_quality"></span>
+                                    <input aria-describedby="settingsImageQualityHelp" id="settingsImageQuality" max="100" min="0" placeholder="0"
+                                           step="1" type="number">
+                                    <small data-i18n="settings.image_quality_help"
+                                           id="settingsImageQualityHelp"></small>
+                                </label>
                                 <label class="field"><span data-i18n="settings.video_preference"></span><select
                                         id="settingsVideoPreference">
                                     <option value="resolution"

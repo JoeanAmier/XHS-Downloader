@@ -25,6 +25,7 @@ async def example():
     avg_delay = 6.0  # 请求数据的间隔时间均值，单位：秒
     record_data = False  # 是否保存作品数据至文件
     image_format = "WEBP"  # 图文作品文件下载格式，支持：AUTO、PNG、WEBP、JPEG、HEIC
+    image_quality = 0  # 0 表示服务器默认质量，1 ~ 100 表示自定义质量等级。image_format 为 AUTO 或 PNG 时不生效
     folder_mode = False  # 是否将每个作品的文件储存至单独的文件夹
     image_download = True  # 图文、图集作品文件下载开关
     video_download = True  # 视频作品文件下载开关
@@ -54,6 +55,7 @@ async def example():
         avg_delay=avg_delay,
         record_data=record_data,
         image_format=image_format,
+        image_quality=image_quality,
         folder_mode=folder_mode,
         image_download=image_download,
         video_download=video_download,

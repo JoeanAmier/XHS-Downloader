@@ -1105,6 +1105,7 @@
         document.getElementById("settingsLiveDownload").checked = Boolean(settings.live_download);
         document.getElementById("settingsCoverDownload").checked = Boolean(settings.cover_download);
         document.getElementById("settingsImageFormat").value = settings.image_format.toLowerCase();
+        document.getElementById("settingsImageQuality").value = String(settings.image_quality ?? 0);
         document.getElementById("settingsVideoPreference").value = settings.video_preference;
         document.getElementById("settingsNoteFormat").value = settings.note_format;
         document.getElementById("settingsFolderMode").checked = Boolean(settings.folder_mode);
@@ -1161,6 +1162,7 @@
             live_download: document.getElementById("settingsLiveDownload").checked,
             cover_download: document.getElementById("settingsCoverDownload").checked,
             image_format: document.getElementById("settingsImageFormat").value,
+            image_quality: Number(document.getElementById("settingsImageQuality").value),
             video_preference: document.getElementById("settingsVideoPreference").value,
             note_format: document.getElementById("settingsNoteFormat").value,
             folder_mode: document.getElementById("settingsFolderMode").checked,
@@ -1365,6 +1367,7 @@
         } else if (id === "saveSettings") {
             event.preventDefault();
             event.stopImmediatePropagation();
+            if (!document.getElementById("settingsImageQuality").reportValidity()) return;
             void runNativeAction(async () => {
                 const result = await nativeApi.save_settings(collectNativeSettings());
                 if (!result.ok) throw new Error(result.error);
