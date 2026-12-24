@@ -114,7 +114,7 @@ class XHS:
     VERSION_MAJOR = VERSION_MAJOR
     VERSION_MINOR = VERSION_MINOR
     VERSION_BETA = VERSION_BETA
-    LINK_XHS = compile(r"(?:https?://)?www\.xiaohongshu\.com/explore/\S+")
+    LINK_XHS = compile(r"(?:https?://)?www\.(?:xiaohongshu|rednote)\.com/explore/\S+")
     USER = compile(
         r"(?:https?://)?www\.(?:xiaohongshu|rednote)\.com/user/profile/[a-z0-9]+/\S+"
     )

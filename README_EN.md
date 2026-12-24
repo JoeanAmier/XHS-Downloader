@@ -70,6 +70,7 @@
 <ul>
 <li><code>https://www.xiaohongshu.com/explore/NoteID?xsec_token=XXX</code></li>
 <li><code>https://www.xiaohongshu.com/discovery/item/NoteID?xsec_token=XXX</code></li>
+<li><code>https://www.rednote.com/explore/NoteID?xsec_token=XXX</code></li>
 <li><code>https://www.rednote.com/discovery/item/NoteID?xsec_token=XXX</code></li>
 <li><code>https://www.xiaohongshu.com/user/profile/AuthorID/NoteID?xsec_token=XXX</code></li>
 <li><code>https://www.rednote.com/user/profile/AuthorID/NoteID?xsec_token=XXX</code></li>
