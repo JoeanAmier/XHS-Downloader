@@ -426,6 +426,7 @@ class XHS:
                     u.group(),
                     False,
                     proxy=proxy,
+                    wait=False,
                 )
             if u := self.SHARE.search(i):
                 urls.append(u.group())
